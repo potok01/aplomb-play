@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Aplomb</title>
+    
+<script type="module">
+import init, * as bindings from './aplomb_client-21ec540097d75f95.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: './aplomb_client-b1d73d339f3fa90a_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <link rel="stylesheet" href="./style-ae8bad18421ea72e.css" integrity="sha384-sNGnNXRdpJSfeaoPdHzP7PYaCQzxfvvOcUqolCy/lBV0SKTXMxrjMMFKU7iFX1Sw"/>
+  <link rel="modulepreload" href="./aplomb_client-21ec540097d75f95.js" crossorigin="anonymous" integrity="sha384-epuTVNam2/XVgS5zcPjQh0kYKVOe/sUehxQqWP7oxoH2gFsaBpqMLzRGFaOYyBjd"><link rel="preload" href="./aplomb_client-b1d73d339f3fa90a_bg.wasm" crossorigin="anonymous" integrity="sha384-RtZIvRJ1uh6iVR+8tJExqB9n/Vi9R+5Get7LvevYexRwqD86bN63XWZnAhRO3Utc" as="fetch" type="application/wasm"></head>
+  <body>
+    <canvas id="game" tabindex="0"></canvas>
+
+    <main id="menu" class="screen">
+      <h1>Aplomb</h1>
+      <button id="solo">Play solo</button>
+      <button id="host">Host a game</button>
+      <form id="join">
+        <input id="link" aria-label="Invite link" placeholder="Invite link" autocomplete="off" spellcheck="false" />
+        <button>Join</button>
+      </form>
+      <p id="message" role="status"></p>
+    </main>
+
+    <button id="invite" hidden>Invite a friend</button>
+
+    <dialog id="invite-dialog" aria-labelledby="invite-title">
+      <h2 id="invite-title">Invite a friend</h2>
+      <p>1. Send your friend a link</p>
+      <div class="row">
+        <input id="invite-link" aria-label="Invite link" placeholder="One link for each friend" readonly />
+        <button id="copy-link" class="main" autofocus>Copy link</button>
+      </div>
+      <p>2. Paste the reply they send back</p>
+      <div class="row">
+        <input id="their-reply" aria-label="Their reply" placeholder="Their reply" autocomplete="off" spellcheck="false" />
+        <button id="paste-reply">Paste</button>
+      </div>
+      <div class="row">
+        <p id="invite-status" class="status" role="status"></p>
+        <button id="close-invite">Close</button>
+      </div>
+    </dialog>
+
+    <dialog id="reply-dialog" aria-labelledby="reply-title">
+      <h2 id="reply-title">Send your friend this reply</h2>
+      <p>They paste it to let you in. Keep this page open.</p>
+      <div class="row">
+        <input id="own-reply" aria-label="Your reply" readonly />
+        <button id="copy-reply" class="main" autofocus>Copy reply</button>
+      </div>
+      <div class="row">
+        <p id="reply-status" class="status" role="status"></p>
+        <button id="cancel-join">Cancel</button>
+      </div>
+    </dialog>
+
+    <div id="lost" class="screen" hidden>
+      <p>The game ended: the host left or the connection was lost.</p>
+      <button id="leave">Back to the menu</button>
+    </div>
+
+    <script src="./background-b3b0dc5b6beb67c9.js" integrity="sha384-pX/D42DL3SL6ApBZVVJTYK+oNDseEpUF4wCkz3Wga1BdA27vMfQ9xWKOtpqDXYjc"></script>
+    <script src="./controls-d88ce8b3fb2c12d3.js" integrity="sha384-6SVADZJyuJoQFfKZreiG3YC59cG3wenPfLpgK3iz8U6zoVlrcEuAeVlUaGvJGJXT"></script>
+    <script src="./codes-82c83634d2ab8e7b.js" integrity="sha384-Ax2LO1L6xuPgvEoquCWb+9t8j0oKPxXEfTOcLfWVxHsV9YZbHNWxbOnMSgsYWh9L"></script>
+    <script src="./peers-56dfdbe5e0279430.js" integrity="sha384-YNnsshHUGiMbshlaRcj47sMz9BRRV+XkXLsfYTtjnnFFiTBfYv1nxXk5XppUp3O6"></script>
+    <script src="./menu-f7dfd59af2d463ba.js" integrity="sha384-9SUEYXaCwBFdsQUmb0Nml/UZZ5L7hZeddNPJxV7eb6o+BcpOuhWb+xqEvtizsBwb"></script>
+  </body>
+</html>
